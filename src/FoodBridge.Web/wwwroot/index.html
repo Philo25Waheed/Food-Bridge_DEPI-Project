@@ -100,73 +100,73 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 
-    <link rel="stylesheet" href="/css/main.css?v=3.4">
-    <link rel="stylesheet" href="/css/components.css?v=3.4">
-    <link rel="stylesheet" href="/css/animations.css?v=3.4">
+    <link rel="stylesheet" href="/css/main.css?v=3.7">
+    <link rel="stylesheet" href="/css/components.css?v=3.5">
+    <link rel="stylesheet" href="/css/animations.css?v=3.5">
 </head>
-<body class="min-h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-emerald-500 selection:text-white pb-14 md:pb-0">
+<body class="min-h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-emerald-500 selection:text-white pb-16 lg:pb-0">
 
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-2 h-16 min-w-0">
 
-<div class="flex items-center space-x-3 cursor-pointer group" onclick="navigateTo('landing')">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-emerald-500/40 transition-all duration-300">
-                        <i class="fa-solid fa-seedling text-lg group-hover:animate-wiggle"></i>
+<div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group shrink-0 min-w-0" onclick="navigateTo('landing')">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-emerald-500/40 transition-all duration-300 shrink-0">
+                        <i class="fa-solid fa-seedling text-base sm:text-lg group-hover:animate-wiggle"></i>
                     </div>
-                    <div>
-                        <div class="font-heading font-bold text-xl tracking-tight text-slate-900 dark:text-white flex items-center">
+                    <div class="min-w-0">
+                        <div dir="ltr" class="font-heading font-bold text-base sm:text-xl tracking-tight text-slate-900 dark:text-white flex items-center whitespace-nowrap">
                             Food<span class="text-emerald-600 dark:text-emerald-400 group-hover:animate-pulse">Bridge</span>
                         </div>
-                        <p class="text-[10px] font-medium text-slate-500 dark:text-slate-400 -mt-1 tracking-wider uppercase">Surplus Redistribution</p>
+                        <p class="hidden sm:block text-[10px] font-medium text-slate-500 dark:text-slate-400 -mt-1 tracking-wider uppercase whitespace-nowrap">Surplus Redistribution</p>
                     </div>
                 </div>
 
-<nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
-                    <button onclick="navigateTo('landing')" id="nav-landing" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 flex items-center shadow-xs">
+<nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 min-w-0">
+                    <button onclick="navigateTo('landing')" id="nav-landing" class="nav-link px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 flex items-center shadow-xs whitespace-nowrap">
                         <i class="fa-solid fa-house mr-2 text-emerald-600"></i> <span data-i18n="navHome">الرئيسية</span>
                     </button>
-                    <button onclick="navigateTo('explore')" id="nav-explore" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center transition">
+                    <button onclick="navigateTo('explore')" id="nav-explore" class="nav-link px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center transition whitespace-nowrap">
                         <i class="fa-solid fa-compass mr-2 text-emerald-600"></i> Browse Donations
                     </button>
-                    <button onclick="navigateTo('provider')" id="nav-provider" class="nav-link hidden px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center">
+                    <button onclick="navigateTo('provider')" id="nav-provider" class="nav-link hidden px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-store mr-2 text-amber-500"></i> Provider Portal
                     </button>
-                    <button onclick="navigateTo('charity')" id="nav-charity" class="nav-link hidden px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center">
+                    <button onclick="navigateTo('charity')" id="nav-charity" class="nav-link hidden px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-hand-holding-heart mr-2 text-emerald-600"></i> Charity Portal
                     </button>
-                    <button onclick="navigateTo('admin')" id="nav-admin" class="nav-link hidden px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center">
+                    <button onclick="navigateTo('admin')" id="nav-admin" class="nav-link hidden px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-gauge-high mr-2 text-indigo-600"></i> Admin Suite
                     </button>
-                    <button onclick="navigateTo('impact')" id="nav-impact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center">
+                    <button onclick="navigateTo('impact')" id="nav-impact" class="nav-link px-3 xl:px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center whitespace-nowrap">
                         <i class="fa-solid fa-chart-pie mr-2 text-blue-500"></i> Impact & Stats
                     </button>
                 </nav>
 
-<div class="flex items-center space-x-2 sm:space-x-3">
+<div class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
 
-<button onclick="toggleLanguage()" id="langToggleBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 hover:scale-105 active:scale-95 flex items-center shadow-xs" title="تغيير اللغة / Switch Language">
+<button onclick="toggleLanguage()" id="langToggleBtn" class="px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 hover:scale-105 active:scale-95 flex items-center shadow-xs whitespace-nowrap" title="تغيير اللغة / Switch Language">
                         <i class="fa-solid fa-globe text-emerald-600 mr-1.5"></i>
                         <span id="langBtnText">عربي</span>
                     </button>
 
-<button onclick="toggleTheme()" id="themeToggleBtn" class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none" title="الوضع الليلي / Dark Mode">
+<button onclick="toggleTheme()" id="themeToggleBtn" class="p-1.5 sm:p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none" title="الوضع الليلي / Dark Mode">
                         <i id="themeToggleIcon" class="fa-solid fa-moon text-base text-amber-500 transition-transform duration-300"></i>
                     </button>
 
-<div class="relative group" id="notificationDropdownContainer">
-                        <button onclick="toggleNotificationDropdown()" class="relative p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none" title="Notifications">
+<div class="relative group hidden" id="notificationDropdownContainer">
+                        <button onclick="toggleNotificationDropdown()" class="relative p-1.5 sm:p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none" title="Notifications">
                             <i class="fa-regular fa-bell text-lg group-hover:animate-wiggle"></i>
-                            <span id="unreadBadge" class="hidden absolute top-1 right-1 w-5 h-5 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce shadow-md">0</span>
+                            <span id="unreadBadge" class="hidden absolute top-0.5 right-0.5 w-5 h-5 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce shadow-md">0</span>
                         </button>
 
-<div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50">
-                            <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                                <div class="font-semibold text-sm text-slate-800 flex items-center">
-                                    <i class="fa-solid fa-bell mr-2 text-emerald-600"></i> <span data-i18n="liveNotifications">Live Notifications</span>
-                                    <span id="signalrIndicator" class="ml-2 w-2 h-2 rounded-full bg-emerald-500 animate-ping" title="SignalR Live Connected"></span>
+<div id="notificationDropdown" class="hidden fixed sm:absolute inset-x-3 sm:inset-x-auto top-16 sm:top-auto sm:right-0 rtl:sm:right-auto rtl:sm:left-0 sm:mt-2 w-auto sm:w-96 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50">
+                            <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                                <div class="font-semibold text-sm text-slate-800 flex items-center min-w-0">
+                                    <i class="fa-solid fa-bell mr-2 text-emerald-600 shrink-0"></i> <span data-i18n="liveNotifications" class="truncate">Live Notifications</span>
+                                    <span id="signalrIndicator" class="ml-2 w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" title="SignalR Live Connected"></span>
                                 </div>
-                                <button onclick="markAllNotificationsRead()" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700" data-i18n="markAllRead">Mark all read</button>
+                                <button onclick="markAllNotificationsRead()" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 shrink-0" data-i18n="markAllRead">Mark all read</button>
                             </div>
                             <div id="notificationList" class="max-h-80 overflow-y-auto divide-y divide-slate-100">
                                 <div class="p-6 text-center text-slate-400 text-xs" data-i18n="noNotifications">No notifications yet.</div>
@@ -174,12 +174,12 @@
                         </div>
                     </div>
 
-<div id="authContainer" class="flex items-center">
+<div id="authContainer" class="flex items-center shrink-0">
                         
                     </div>
 
-                    <!-- Mobile Hamburger Menu Button -->
-                    <button onclick="toggleMobileMenu()" id="btnMobileMenu" class="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition shadow-xs" title="القائمة / Menu">
+                    <!-- Mobile/Tablet Hamburger Menu Button -->
+                    <button onclick="toggleMobileMenu()" id="btnMobileMenu" class="lg:hidden p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition shadow-xs" title="القائمة / Menu">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
 
@@ -187,8 +187,8 @@
             </div>
         </div>
 
-        <!-- Slide-down Mobile Navigation Menu -->
-        <div id="mobileNavMenu" class="hidden md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1.5 shadow-xl transition-all duration-300">
+        <!-- Slide-down Mobile/Tablet Navigation Menu -->
+        <div id="mobileNavMenu" class="hidden lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1.5 shadow-xl transition-all duration-300">
             <button onclick="navigateTo('landing'); toggleMobileMenu(false);" id="mobile-nav-landing" class="w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-300 flex items-center justify-between transition">
                 <span class="flex items-center"><i class="fa-solid fa-house mr-2 rtl:ml-2 text-emerald-600"></i> <span data-i18n="navHome">الرئيسية</span></span>
                 <i class="fa-solid fa-chevron-left rtl:fa-chevron-left ltr:fa-chevron-right text-xs opacity-60"></i>
@@ -237,30 +237,30 @@
                     <div class="floating-orb-2 absolute bottom-10 right-10 w-[30rem] h-[30rem] bg-teal-400/20 rounded-full blur-3xl"></div>
                     <div class="floating-orb-3 absolute top-1/2 left-1/3 -translate-y-1/2 w-80 h-80 bg-emerald-200/10 rounded-full blur-2xl"></div>
                 </div>
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
-                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-28 relative z-10">
+                    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                         <div>
-                            <span class="scroll-reveal delay-100 inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 mb-6 backdrop-blur-md shadow-lg shadow-emerald-500/10 animate-bounce-subtle cursor-default group hover:border-emerald-300 transition-colors">
-                                <span class="relative flex h-2.5 w-2.5 mr-2">
+                            <span class="scroll-reveal delay-100 inline-flex items-center px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 mb-5 sm:mb-6 backdrop-blur-md shadow-lg shadow-emerald-500/10 animate-bounce-subtle cursor-default group hover:border-emerald-300 transition-colors">
+                                <span class="relative flex h-2.5 w-2.5 mr-2 shrink-0">
                                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-300"></span>
                                 </span>
                                 <span data-i18n="heroBadge">Connecting Surplus to Need</span>
                             </span>
-                            <h1 class="scroll-reveal delay-200 font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6" data-i18n="heroTitle">
+                            <h1 class="scroll-reveal delay-200 font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5 sm:mb-6" data-i18n="heroTitle">
                                 Bridge the Gap Between <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200 animate-gradient-flow drop-shadow-sm">Food Waste</span> & <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-amber-200 to-emerald-200 animate-gradient-flow drop-shadow-sm">Hunger</span>
                             </h1>
-                            <p class="scroll-reveal delay-300 text-emerald-100/90 text-lg leading-relaxed mb-8 max-w-xl" data-i18n="heroDesc">
+                            <p class="scroll-reveal delay-300 text-emerald-100/90 text-base sm:text-lg leading-relaxed mb-7 sm:mb-8 max-w-xl" data-i18n="heroDesc">
                                 FoodBridge connects restaurants, hotels, and bakeries with verified charities — turning daily food surplus into life-changing meals for thousands in need.
                             </p>
-                            <div class="scroll-reveal delay-400 flex flex-wrap gap-4">
-                                <button onclick="openRegisterPage('provider')" class="btn-glow btn-sheen px-7 py-3.5 rounded-2xl font-bold bg-white text-emerald-900 hover:bg-emerald-50 shadow-xl shadow-emerald-950/40 transition-all duration-300 hover:scale-105 active:scale-95 text-sm flex items-center group">
+                            <div class="scroll-reveal delay-400 flex flex-wrap gap-3 sm:gap-4">
+                                <button onclick="openRegisterPage('provider')" class="btn-glow btn-sheen w-full sm:w-auto justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-2xl font-bold bg-white text-emerald-900 hover:bg-emerald-50 shadow-xl shadow-emerald-950/40 transition-all duration-300 hover:scale-105 active:scale-95 text-sm flex items-center group">
                                     <i class="fa-solid fa-user-plus mr-2 text-emerald-600 group-hover:scale-125 transition-transform"></i> <span data-i18n="joinFree">Join FoodBridge — Free</span>
                                 </button>
-                                <button onclick="openSignInPage()" class="btn-glow btn-sheen px-7 py-3.5 rounded-2xl font-bold bg-emerald-600/50 hover:bg-emerald-600/70 text-white border border-emerald-400/40 backdrop-blur-sm shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 text-sm flex items-center group">
+                                <button onclick="openSignInPage()" class="btn-glow btn-sheen w-full sm:w-auto justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-2xl font-bold bg-emerald-600/50 hover:bg-emerald-600/70 text-white border border-emerald-400/40 backdrop-blur-sm shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 text-sm flex items-center group">
                                     <i class="fa-solid fa-right-to-bracket mr-2 text-emerald-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform"></i> <span data-i18n="signIn">Sign In</span>
                                 </button>
-                                <button onclick="navigateTo('explore')" class="px-7 py-3.5 rounded-2xl font-bold bg-transparent hover:bg-white/10 text-emerald-200 border border-emerald-400/30 transition-all duration-300 hover:scale-105 active:scale-95 text-sm flex items-center group">
+                                <button onclick="navigateTo('explore')" class="w-full sm:w-auto justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-2xl font-bold bg-transparent hover:bg-white/10 text-emerald-200 border border-emerald-400/30 transition-all duration-300 hover:scale-105 active:scale-95 text-sm flex items-center group">
                                     <i class="fa-solid fa-eye mr-2 group-hover:scale-125 transition-transform"></i> <span data-i18n="navBrowse">Browse Donations</span>
                                 </button>
                             </div>
@@ -276,46 +276,46 @@
                                 <span>SignalR Instant Alerts</span>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 cursor-default group hover:border-emerald-400/50 hover:bg-white/15 transition-all duration-300">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <div class="text-4xl font-heading font-extrabold text-emerald-300 stat-glow group-hover:scale-110 group-hover:text-emerald-200 transition-all duration-300" id="landingStatRedistributed">115+</div>
-                                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-sm group-hover:rotate-12 group-hover:scale-115 transition-all duration-300">
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 cursor-default group hover:border-emerald-400/50 hover:bg-white/15 transition-all duration-300 min-w-0">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <div class="text-2xl sm:text-4xl font-heading font-extrabold text-emerald-300 stat-glow group-hover:scale-110 group-hover:text-emerald-200 transition-all duration-300 truncate" id="landingStatRedistributed">115+</div>
+                                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs sm:text-sm shrink-0 group-hover:rotate-12 group-hover:scale-115 transition-all duration-300">
                                             <i class="fa-solid fa-wheat-awn"></i>
                                         </div>
                                     </div>
-                                    <div class="text-emerald-100 text-sm font-medium" data-i18n="statRedistributed">Kg of Food Redistributed</div>
-                                    <div class="text-emerald-300/70 text-xs mt-1" data-i18n="statRedistributedDesc">From completed donations</div>
+                                    <div class="text-emerald-100 text-xs sm:text-sm font-medium" data-i18n="statRedistributed">Kg of Food Redistributed</div>
+                                    <div class="text-emerald-300/70 text-[11px] sm:text-xs mt-1" data-i18n="statRedistributedDesc">From completed donations</div>
                                 </div>
-                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 cursor-default group hover:border-teal-400/50 hover:bg-white/15 transition-all duration-300">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <div class="text-4xl font-heading font-extrabold text-teal-300 stat-glow group-hover:scale-110 group-hover:text-teal-200 transition-all duration-300" id="landingStatDonations">2+</div>
-                                        <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center text-sm group-hover:rotate-12 group-hover:scale-115 transition-all duration-300">
+                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 cursor-default group hover:border-teal-400/50 hover:bg-white/15 transition-all duration-300 min-w-0">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <div class="text-2xl sm:text-4xl font-heading font-extrabold text-teal-300 stat-glow group-hover:scale-110 group-hover:text-teal-200 transition-all duration-300 truncate" id="landingStatDonations">2+</div>
+                                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center text-xs sm:text-sm shrink-0 group-hover:rotate-12 group-hover:scale-115 transition-all duration-300">
                                             <i class="fa-solid fa-circle-check"></i>
                                         </div>
                                     </div>
-                                    <div class="text-emerald-100 text-sm font-medium" data-i18n="statCompleted">Completed Donations</div>
-                                    <div class="text-emerald-300/70 text-xs mt-1" data-i18n="statCompletedSub">Successfully delivered</div>
+                                    <div class="text-emerald-100 text-xs sm:text-sm font-medium" data-i18n="statCompleted">Completed Donations</div>
+                                    <div class="text-emerald-300/70 text-[11px] sm:text-xs mt-1" data-i18n="statCompletedSub">Successfully delivered</div>
                                 </div>
-                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 cursor-default group hover:border-amber-400/50 hover:bg-white/15 transition-all duration-300">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <div class="text-4xl font-heading font-extrabold text-amber-300 stat-glow group-hover:scale-110 group-hover:text-amber-200 transition-all duration-300" id="landingStatProviders">5+</div>
-                                        <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-sm group-hover:rotate-12 group-hover:scale-115 transition-all duration-300">
+                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 cursor-default group hover:border-amber-400/50 hover:bg-white/15 transition-all duration-300 min-w-0">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <div class="text-2xl sm:text-4xl font-heading font-extrabold text-amber-300 stat-glow group-hover:scale-110 group-hover:text-amber-200 transition-all duration-300 truncate" id="landingStatProviders">5+</div>
+                                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs sm:text-sm shrink-0 group-hover:rotate-12 group-hover:scale-115 transition-all duration-300">
                                             <i class="fa-solid fa-store"></i>
                                         </div>
                                     </div>
-                                    <div class="text-emerald-100 text-sm font-medium" data-i18n="statProviders">Food Providers</div>
-                                    <div class="text-emerald-300/70 text-xs mt-1" data-i18n="statProvidersSub">Restaurants, bakeries & hotels</div>
+                                    <div class="text-emerald-100 text-xs sm:text-sm font-medium" data-i18n="statProviders">Food Providers</div>
+                                    <div class="text-emerald-300/70 text-[11px] sm:text-xs mt-1" data-i18n="statProvidersSub">Restaurants, bakeries & hotels</div>
                                 </div>
-                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 cursor-default group hover:border-rose-400/50 hover:bg-white/15 transition-all duration-300">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <div class="text-4xl font-heading font-extrabold text-rose-300 stat-glow group-hover:scale-110 group-hover:text-rose-200 transition-all duration-300" id="landingStatCharities">3+</div>
-                                        <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center text-sm group-hover:scale-115 transition-all duration-300">
+                                <div class="glass-stat-card card-tilt-hover bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 cursor-default group hover:border-rose-400/50 hover:bg-white/15 transition-all duration-300 min-w-0">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <div class="text-2xl sm:text-4xl font-heading font-extrabold text-rose-300 stat-glow group-hover:scale-110 group-hover:text-rose-200 transition-all duration-300 truncate" id="landingStatCharities">3+</div>
+                                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center text-xs sm:text-sm shrink-0 group-hover:scale-115 transition-all duration-300">
                                             <i class="fa-solid fa-heart animate-heartbeat text-rose-400"></i>
                                         </div>
                                     </div>
-                                    <div class="text-emerald-100 text-sm font-medium" data-i18n="statCharities">Charity Partners</div>
-                                    <div class="text-emerald-300/70 text-xs mt-1" data-i18n="statCharitiesSub">Verified & active</div>
+                                    <div class="text-emerald-100 text-xs sm:text-sm font-medium" data-i18n="statCharities">Charity Partners</div>
+                                    <div class="text-emerald-300/70 text-[11px] sm:text-xs mt-1" data-i18n="statCharitiesSub">Verified & active</div>
                                 </div>
                             </div>
                         </div>
@@ -544,23 +544,23 @@
                         </div>
 
                         <!-- Map Interactive Canvas (8 Cols) -->
-                        <div class="lg:col-span-8 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl relative min-h-[500px] lg:min-h-[560px] bg-slate-200 dark:bg-slate-950 flex flex-col">
+                        <div class="lg:col-span-8 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl relative min-h-[300px] sm:min-h-[420px] lg:min-h-[520px] bg-slate-200 dark:bg-slate-950 flex flex-col order-first lg:order-last">
                             <!-- Top Map Floating Bar -->
                             <div class="absolute top-3 left-3 right-3 z-[400] flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                                <div class="pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shadow-md flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold text-slate-800 dark:text-slate-100">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                <div class="pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shadow-md flex items-center space-x-2 rtl:space-x-reverse text-[11px] sm:text-xs font-bold text-slate-800 dark:text-slate-100">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping shrink-0"></span>
                                     <span data-i18n="liveNetworkStatus">مراكز التوزيع متصلة لحظياً</span>
                                 </div>
 
                                 <!-- Map Layer Controls & Switcher -->
-                                <div class="pointer-events-auto flex items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shadow-md gap-1">
-                                    <button onclick="setMapLayer('google')" id="btnLayerGoogle" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition flex items-center shadow-xs" title="خريطة Google الرسمية">
+                                <div class="pointer-events-auto flex flex-wrap items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shadow-md gap-1">
+                                    <button onclick="setMapLayer('google')" id="btnLayerGoogle" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition flex items-center shadow-xs" title="خريطة Google الرسمية">
                                         <i class="fa-solid fa-map mr-1 rtl:ml-1 text-[10px]"></i> Google
                                     </button>
-                                    <button onclick="setMapLayer('satellite')" id="btnLayerSatellite" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center" title="قمر صناعي Satellite">
+                                    <button onclick="setMapLayer('satellite')" id="btnLayerSatellite" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center" title="قمر صناعي Satellite">
                                         <i class="fa-solid fa-satellite mr-1 rtl:ml-1 text-[10px] text-amber-500"></i> <span data-i18n="mapSatellite">ساتلايت</span>
                                     </button>
-                                    <button onclick="setMapLayer('embed')" id="btnLayerEmbed" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center" title="خريطة Google المباشرة">
+                                    <button onclick="setMapLayer('embed')" id="btnLayerEmbed" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center" title="خريطة Google المباشرة">
                                         <i class="fa-brands fa-google mr-1 rtl:ml-1 text-[10px] text-rose-500"></i> <span data-i18n="mapDirectGoogle">مباشر</span>
                                     </button>
                                     <button onclick="resetEgyptMapView()" class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="إعادة ضبط الخريطة">
@@ -570,9 +570,9 @@
                             </div>
 
                             <!-- The Leaflet Map Element -->
-                            <div id="egyptMap" class="w-full h-full flex-1 min-h-[500px] lg:min-h-[560px] z-10"></div>
+                            <div id="egyptMap" class="w-full h-full flex-1 min-h-[300px] sm:min-h-[420px] lg:min-h-[520px] z-10"></div>
                             <!-- Direct Google Maps Embed View Option -->
-                            <iframe id="googleMapIframe" class="hidden w-full h-full flex-1 min-h-[500px] lg:min-h-[560px] border-0" src="https://maps.google.com/maps?q=27.8,31.0&t=&z=6&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+                            <iframe id="googleMapIframe" class="hidden w-full h-full flex-1 min-h-[300px] sm:min-h-[420px] lg:min-h-[520px] border-0" src="https://maps.google.com/maps?q=27.8,31.0&t=&z=6&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
                         </div>
                     </div>
                 </div>
@@ -585,7 +585,7 @@
                             <i class="fa-solid fa-seedling text-sm"></i>
                         </div>
                         <div>
-                            <div class="font-heading font-bold text-white">Food<span class="text-emerald-400">Bridge</span></div>
+                            <div dir="ltr" class="font-heading font-bold text-white inline-block">Food<span class="text-emerald-400">Bridge</span></div>
                             <div class="text-[10px] text-slate-500" data-i18n="brandSubtitle">Surplus Redistribution Platform</div>
                         </div>
                     </div>
@@ -895,22 +895,22 @@
                     <p class="text-slate-500 dark:text-slate-400 text-sm mt-1" data-i18n="adminSuiteDesc">Verify food provider and charity organizations, moderate platform content, resolve problem reports, and audit administrative events.</p>
                 </div>
                 <!-- Maintenance Control Card -->
-                <div class="flex items-center space-x-3 rtl:space-x-reverse bg-white dark:bg-slate-800 p-2.5 sm:p-3 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white dark:bg-slate-800 p-2.5 sm:p-3 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
                     <div class="flex items-center space-x-2 rtl:space-x-reverse">
-                        <span id="adminMaintenanceStatusDot" class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="adminMaintenanceStatusDot" class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                         <div class="text-xs">
                             <div class="font-bold text-slate-800 dark:text-slate-100" id="adminMaintenanceStatusTitle" data-i18n="systemOnlineStatus">النظام مباشر ومتاح</div>
                             <div class="text-[10px] text-slate-500 dark:text-slate-400" id="adminMaintenanceStatusSubtitle" data-i18n="systemOnlineDesc">العمليات مفتوحة للجميع</div>
                         </div>
                     </div>
-                    <button onclick="openAdminMaintenanceModal()" id="btnAdminMaintenanceToggle" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center shadow-xs bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300">
+                    <button onclick="openAdminMaintenanceModal()" id="btnAdminMaintenanceToggle" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center shadow-xs bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 whitespace-nowrap">
                         <i class="fa-solid fa-power-off mr-1.5 rtl:ml-1.5"></i>
                         <span id="btnAdminMaintenanceToggleText" data-i18n="btnLockMaintenance">إيقاف النظام للصيانة</span>
                     </button>
                 </div>
             </div>
 
-<div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
                 <div class="interactive-card group cursor-default bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm">
                     <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1" data-i18n="registeredUsers">Registered Users</div>
                     <div id="adminStatUsers" class="font-heading text-2xl font-bold text-indigo-900 dark:text-indigo-300 group-hover:scale-105 transition-transform duration-200">0</div>
@@ -1813,7 +1813,7 @@
                 <!-- Toggle Switch -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2" data-i18n="labelMaintenanceAction">حالة النظام المستهدفة *</label>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="cursor-pointer border rounded-2xl p-3 flex items-center space-x-3 rtl:space-x-reverse transition hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50/50 dark:has-[:checked]:bg-rose-950/30">
                             <input type="radio" name="maintenanceAction" value="enable" id="radioEnableMaintenance" class="text-rose-600 focus:ring-rose-500">
                             <div>
@@ -2182,8 +2182,8 @@
         </div>
     </div>
 
-<!-- Mobile Bottom Navigation Bar -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-800/90 py-2 px-2 flex items-center justify-around shadow-2xl safe-area-pb">
+<!-- Mobile/Tablet Bottom Navigation Bar -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-800/90 py-2 px-1 sm:px-2 flex items-center justify-around shadow-2xl safe-area-pb">
         <button onclick="navigateTo('landing')" id="bnav-landing" class="flex flex-col items-center justify-center text-emerald-600 dark:text-emerald-400 text-[10px] font-bold transition px-2 py-1">
             <i class="fa-solid fa-house text-base mb-0.5"></i>
             <span data-i18n="navHome">الرئيسية</span>
@@ -2233,14 +2233,14 @@
     </div>
 </div>
 
-<div id="toastContainer" class="fixed bottom-16 sm:bottom-4 right-4 z-[90] flex flex-col space-y-2 pointer-events-none"></div>
+<div id="toastContainer" class="fixed bottom-16 lg:bottom-4 right-4 z-[90] flex flex-col space-y-2 pointer-events-none max-w-[calc(100vw-2rem)]"></div>
 
 <script src="/js/config.js?v=3.5"></script>
 <script src="/js/i18n.js?v=4.4"></script>
 <script src="/js/theme.js?v=3.5"></script>
 <script src="/js/animations.js?v=3.5"></script>
 <script src="/js/ui.js?v=4.5"></script>
-<script src="/js/auth.js?v=4.5"></script>
+<script src="/js/auth.js?v=4.7"></script>
 <script src="/js/signalr-client.js?v=4.5"></script>
 <script src="/js/maintenance.js?v=4.6"></script>
 <script src="/js/portals/explore.js?v=4.5"></script>

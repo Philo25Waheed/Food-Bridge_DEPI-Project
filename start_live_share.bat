@@ -25,8 +25,10 @@ if not exist "%~dp0cloudflared.exe" (
 echo -------------------------------------------------------------------
 echo  Look below for your Public Link:
 echo  Example: "https://xxxx.trycloudflare.com"
-echo  Copy that link and send it to your friend!
+echo  IMPORTANT: Wait 15-20 seconds for DNS propagation before opening
+echo  the link (opening too early can cause ERR_NAME_NOT_RESOLVED).
+echo  Keep this window open while sharing!
 echo -------------------------------------------------------------------
 echo.
-"%~dp0cloudflared.exe" tunnel --url http://localhost:5258
+"%~dp0cloudflared.exe" tunnel --no-autoupdate --url http://127.0.0.1:5258
 pause

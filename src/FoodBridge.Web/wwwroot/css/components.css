@@ -141,7 +141,7 @@ html.dark .interactive-card:hover {
 #egyptMap {
     width: 100% !important;
     height: 100% !important;
-    min-height: 480px !important;
+    min-height: clamp(280px, 48vh, 540px) !important;
     position: relative !important;
     z-index: 10 !important;
 }
@@ -149,7 +149,7 @@ html.dark .interactive-card:hover {
 .leaflet-container {
     width: 100% !important;
     height: 100% !important;
-    min-height: 480px !important;
+    min-height: clamp(280px, 48vh, 540px) !important;
     font-family: inherit !important;
     background-color: #cbd5e1 !important;
 }

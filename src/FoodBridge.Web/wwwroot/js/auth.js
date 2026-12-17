@@ -355,22 +355,26 @@ function updateAuthUI() {
     const dict = i18nDict[currentLang] || i18nDict.en;
     const isAr = currentLang === 'ar';
 
+    const notifContainer = document.getElementById('notificationDropdownContainer');
+    const unreadBadge = document.getElementById('unreadBadge');
+
     if (currentUser) {
+        if (notifContainer) notifContainer.classList.remove('hidden');
         const roleColor = currentUser.role === 'Admin' ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200' :
                           currentUser.role === 'Provider' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200';
 
         const roleText = isAr ? (currentUser.role === 'Admin' ? 'مشرف' : currentUser.role === 'Provider' ? 'مزود طعام' : 'جمعية خيرية') : currentUser.role;
 
         container.innerHTML = `
-            <div class="flex items-center space-x-2.5">
-                <div class="${isAr ? 'text-left' : 'text-right'} hidden sm:block">
-                    <div class="text-xs font-bold text-slate-800 dark:text-slate-100">${escapeHtml(currentUser.fullName)}</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHtml(currentUser.organizationName || roleText)}</div>
+            <div class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
+                <div class="${isAr ? 'text-left' : 'text-right'} hidden xl:block max-w-[160px]">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(currentUser.fullName)}</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(currentUser.organizationName || roleText)}</div>
                 </div>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${roleColor}">
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold whitespace-nowrap ${roleColor}">
                     ${roleText}
                 </span>
-                <button onclick="logout()" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="${dict.signOut}">
+                <button onclick="logout()" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0" title="${dict.signOut}">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                 </button>
             </div>
@@ -397,12 +401,20 @@ function updateAuthUI() {
         }
 
     } else {
+        if (notifContainer) notifContainer.classList.add('hidden');
+        if (unreadBadge) {
+            unreadBadge.textContent = '0';
+            unreadBadge.classList.add('hidden');
+        }
+        const notifDropdown = document.getElementById('notificationDropdown');
+        if (notifDropdown) notifDropdown.classList.add('hidden');
+
         container.innerHTML = `
-            <div class="flex items-center space-x-1.5 sm:space-x-2">
-                <button onclick="openSignInPage()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
+                <button onclick="openSignInPage()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
                     ${dict.signIn}
                 </button>
-                <button onclick="openRegisterPage('provider')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                <button onclick="openRegisterPage('provider')" class="hidden sm:inline-flex px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap">
                     ${dict.register}
                 </button>
             </div>
